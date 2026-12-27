@@ -35,8 +35,8 @@ jobs:
 
       - name: Ejecutar monitor P2P
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.CHAT_ID }}
           MONTO_BS: ${{ vars.MONTO_BS || '10000' }}
           PAY_TYPES: ${{ vars.PAY_TYPES || 'PagoMovil,Banesco,Mercantil' }}
           PUBLISHER_TYPE: ${{ vars.PUBLISHER_TYPE || 'merchant' }}
