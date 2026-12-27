@@ -1,0 +1,69 @@
+name: Monitor Binance P2P USDT/VES
+
+on:
+  schedule:
+    # Ejecuta cada 15 minutos (UTC)
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_report:
+        description: "Enviar reporte a Telegram ahora mismo (aunque no haya alerta)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: p2p-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-p2p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar monitor P2P
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MONTO_BS: ${{ vars.MONTO_BS || '10000' }}
+          PAY_TYPES: ${{ vars.PAY_TYPES || 'PagoMovil,Banesco,Mercantil' }}
+          PUBLISHER_TYPE: ${{ vars.PUBLISHER_TYPE || 'merchant' }}
+          MIN_FINISH_RATE: ${{ vars.MIN_FINISH_RATE || '0.95' }}
+          MIN_MONTH_ORDERS: ${{ vars.MIN_MONTH_ORDERS || '30' }}
+          TOP_N_ADS: ${{ vars.TOP_N_ADS || '5' }}
+          WINDOW_DAYS: ${{ vars.WINDOW_DAYS || '7' }}
+          MIN_SAMPLES_FOR_STATS: ${{ vars.MIN_SAMPLES_FOR_STATS || '12' }}
+          PERCENTIL_ALERTA: ${{ vars.PERCENTIL_ALERTA || '15' }}
+          ZSCORE_ALERTA: ${{ vars.ZSCORE_ALERTA || '-1.5' }}
+          MAX_BRECHA_ABSOLUTA: ${{ vars.MAX_BRECHA_ABSOLUTA || '' }}
+          COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES || '180' }}
+          HEARTBEAT_HOURS: ${{ vars.HEARTBEAT_HOURS || '24' }}
+        run: |
+          if [ "${{ github.event.inputs.force_report }}" = "true" ]; then
+            python monitor.py --force-report
+          else
+            python monitor.py
+          fi
+
+      - name: Guardar histórico y estado en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico_p2p.csv data/state.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar histórico P2P [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          fi
