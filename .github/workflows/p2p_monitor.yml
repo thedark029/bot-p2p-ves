@@ -1,16 +1,13 @@
 name: Monitor Binance P2P USDT/VES
 
 on:
-  schedule:
-    # Ejecuta cada 15 minutos (UTC)
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       force_report:
         description: "Enviar reporte a Telegram ahora mismo (aunque no haya alerta)"
         type: boolean
-        default: true
-
+        default: false
+        
 permissions:
   contents: write
 
