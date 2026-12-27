@@ -1,4 +1,5 @@
-timestamp_utc,timestamp_vet,bcv,p2p_buy_mediana,p2p_sell_mediana,brecha_pct,spread_p2p_pct,monto_bs,pay_types,n_ads_buy,mejor_anunciante,mejor_adv_no
-2026-12-27T02:57:46.978659+00:00,2026-12-26 22:57:46,948.9664,1126.8,1112.65,18.74,1.27,10000,PagoMovil|Banesco|Mercantil,20,Latinlf,13961642013344935936
-2026-12-27T03:02:50.794074+00:00,2026-12-26 23:02:50,948.9664,1126.79,1112.621,18.74,1.27,10000,PagoMovil|Banesco|Mercantil,20,Latinlf,13961642013344935936
-2026-12-27T03:04:05.053910+00:00,2026-12-26 23:04:05,948.9664,1125.0,1111.5,18.55,1.21,10000,PagoMovil|BancoDeVenezuela,20,Latinlf,13961642013344935936
+timestamp_utc,timestamp_vet,p2p_buy_mediana,p2p_sell_mediana,spread_p2p_pct,monto_bs,pay_types,n_ads_buy,n_ads_sell,mejor_compra_anunciante,mejor_compra_adv_no,mejor_venta_anunciante,mejor_venta_adv_no
+2026-12-27T02:57:46.978659+00:00,2026-12-26 22:57:46,1126.8,1112.65,1.27,10000,PagoMovil|Banesco|Mercantil,20,,,,,
+2026-12-27T03:02:50.794074+00:00,2026-12-26 23:02:50,1126.79,1112.621,1.27,10000,PagoMovil|Banesco|Mercantil,20,,,,,
+2026-12-27T03:04:05.053910+00:00,2026-12-26 23:04:05,1125.0,1111.5,1.21,10000,PagoMovil|BancoDeVenezuela,20,,,,,
+2026-12-27T03:19:30.917186+00:00,2026-12-26 23:19:30,1133.989,1110.001,2.16,10000,PagoMovil|BancoDeVenezuela,20,18,WISE TRADING,13955638572130045952,BallGroup,12969094536645296128
