@@ -1,0 +1,2 @@
+timestamp_utc,timestamp_vet,bcv,p2p_buy_mediana,p2p_sell_mediana,brecha_pct,spread_p2p_pct,monto_bs,pay_types,n_ads_buy,mejor_anunciante,mejor_adv_no
+2026-12-27T02:57:46.978659+00:00,2026-12-26 22:57:46,948.9664,1126.8,1112.65,18.74,1.27,10000,PagoMovil|Banesco|Mercantil,20,Latinlf,13961642013344935936
