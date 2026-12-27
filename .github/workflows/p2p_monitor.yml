@@ -38,7 +38,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.CHAT_ID }}
           MONTO_BS: ${{ vars.MONTO_BS || '10000' }}
-          PAY_TYPES: ${{ vars.PAY_TYPES || 'PagoMovil,Banesco,Mercantil' }}
+          PAY_TYPES: ${{ vars.PAY_TYPES || 'PagoMovil,BancoDeVenezuela' }}
           PUBLISHER_TYPE: ${{ vars.PUBLISHER_TYPE || 'merchant' }}
           MIN_FINISH_RATE: ${{ vars.MIN_FINISH_RATE || '0.95' }}
           MIN_MONTH_ORDERS: ${{ vars.MIN_MONTH_ORDERS || '30' }}
