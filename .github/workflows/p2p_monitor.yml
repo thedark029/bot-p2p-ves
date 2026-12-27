@@ -52,6 +52,7 @@ jobs:
           HEARTBEAT_HOURS: ${{ vars.HEARTBEAT_HOURS || '24' }}
         run: |
           if [ "${{ github.event.inputs.force_report }}" = "true" ]; then
+            python monitor.py --list-pay-types
             python monitor.py --force-report
           else
             python monitor.py
