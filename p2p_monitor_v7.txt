@@ -1,0 +1,77 @@
+name: Monitor Binance P2P USDT/VES
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_report:
+        description: "Enviar reporte a Telegram ahora mismo (aunque no haya alerta)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: p2p-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-p2p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar monitor P2P
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.CHAT_ID }}
+          MONTO_BS: ${{ vars.MONTO_BS || '10000' }}
+          PAY_TYPES: ${{ vars.PAY_TYPES || 'PagoMovil,BancoDeVenezuela' }}
+          PUBLISHER_TYPE: ${{ vars.PUBLISHER_TYPE || 'merchant' }}
+          MIN_FINISH_RATE: ${{ vars.MIN_FINISH_RATE || '0.95' }}
+          MIN_MONTH_ORDERS: ${{ vars.MIN_MONTH_ORDERS || '30' }}
+          MIN_USDT_AVAILABLE: ${{ vars.MIN_USDT_AVAILABLE || '50' }}
+          MI_PRECIO_COMPRA: ${{ vars.MI_PRECIO_COMPRA || '' }}
+          TOP_N_ADS: ${{ vars.TOP_N_ADS || '5' }}
+          WINDOW_DAYS: ${{ vars.WINDOW_DAYS || '3' }}
+          MIN_SAMPLES_FOR_STATS: ${{ vars.MIN_SAMPLES_FOR_STATS || '12' }}
+          PERCENTIL_COMPRA: ${{ vars.PERCENTIL_COMPRA || '15' }}
+          ZSCORE_COMPRA: ${{ vars.ZSCORE_COMPRA || '-1.5' }}
+          PRECIO_COMPRA_OBJETIVO: ${{ vars.PRECIO_COMPRA_OBJETIVO || '' }}
+          PERCENTIL_VENTA: ${{ vars.PERCENTIL_VENTA || '85' }}
+          ZSCORE_VENTA: ${{ vars.ZSCORE_VENTA || '1.5' }}
+          PRECIO_VENTA_OBJETIVO: ${{ vars.PRECIO_VENTA_OBJETIVO || '' }}
+          INTRADAY_HOURS: ${{ vars.INTRADAY_HOURS || '6' }}
+          INTRADAY_DROP_PCT: ${{ vars.INTRADAY_DROP_PCT || '1.5' }}
+          INTRADAY_RISE_PCT: ${{ vars.INTRADAY_RISE_PCT || '1.5' }}
+          MAX_SPREAD_PCT: ${{ vars.MAX_SPREAD_PCT || '3.5' }}
+          ALERT_START_VET: ${{ vars.ALERT_START_VET || '07:30' }}
+          ALERT_END_VET: ${{ vars.ALERT_END_VET || '22:30' }}
+          COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES || '180' }}
+          HEARTBEAT_HOURS: ${{ vars.HEARTBEAT_HOURS || '24' }}
+        run: |
+          if [ "${{ github.event.inputs.force_report }}" = "true" ]; then
+            python monitor.py --force-report
+          else
+            python monitor.py
+          fi
+
+      - name: Guardar histórico y estado en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico_p2p.csv data/state.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar histórico P2P [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          fi
