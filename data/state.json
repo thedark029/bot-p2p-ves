@@ -1,8 +1,8 @@
 {
-  "last_heartbeat_utc": "2026-12-28T18:15:24.582286+00:00",
-  "last_buy_alert_utc": "2026-12-28T12:15:23.995854+00:00",
+  "last_heartbeat_utc": "2026-12-28T22:45:39.719582+00:00",
+  "last_buy_alert_utc": "2026-12-28T22:45:39.719582+00:00",
   "last_sell_alert_utc": "2026-12-28T18:15:24.582286+00:00",
-  "consecutive_buy_hits": 1,
+  "consecutive_buy_hits": 2,
   "consecutive_sell_hits": 0,
   "last_telegram_update_id": 531643049
 }
