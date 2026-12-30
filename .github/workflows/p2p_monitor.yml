@@ -39,7 +39,7 @@ jobs:
           PUBLISHER_TYPE: ${{ vars.PUBLISHER_TYPE || 'merchant' }}
           MIN_FINISH_RATE: ${{ vars.MIN_FINISH_RATE || '0.95' }}
           MIN_MONTH_ORDERS: ${{ vars.MIN_MONTH_ORDERS || '30' }}
-          MIN_USDT_AVAILABLE: ${{ vars.MIN_USDT_AVAILABLE || '50' }}
+          MIN_USDT_AVAILABLE: ${{ vars.MIN_USDT_AVAILABLE || '5' }}
           MI_PRECIO_COMPRA: ${{ vars.MI_PRECIO_COMPRA || '' }}
           TOP_N_ADS: ${{ vars.TOP_N_ADS || '5' }}
           WINDOW_DAYS: ${{ vars.WINDOW_DAYS || '3' }}
