@@ -2,7 +2,7 @@
   "last_heartbeat_utc": "2027-01-01T16:45:17.250101+00:00",
   "last_buy_alert_utc": "2027-01-01T16:45:17.250101+00:00",
   "last_sell_alert_utc": "2027-01-01T15:45:19.532094+00:00",
-  "consecutive_buy_hits": 2,
+  "consecutive_buy_hits": 3,
   "consecutive_sell_hits": 0,
   "last_telegram_update_id": 531643052
 }
